@@ -9,16 +9,31 @@ import {
 import type { EscortSceneController, EscortSceneTelemetry } from '../three/escortScene';
 import { SafeImage } from './SafeImage';
 
+const escortSceneModulePromise = import('../three/escortScene');
+
 const CAMERA_OPTIONS: Array<{ id: CameraPreset; label: string }> = [
   { id: 'convoy', label: 'Comboio' },
-  { id: 'armored', label: 'Blindado' },
+  { id: 'corolla', label: 'Corolla Preto' },
+  { id: 'azera', label: 'Azera Preto' },
   { id: 'aerial', label: 'Aérea' },
 ];
 
 const gallery = [
-  { label: 'Escolta', src: MEDIA_ASSETS.cargoEscort, alt: 'Escolta de um caminhão de carga em rodovia' },
-  { label: 'Estrada', src: MEDIA_ASSETS.heroEscortHighway, alt: 'Caminhão e veículo de escolta no litoral do Rio de Janeiro' },
-  { label: 'Central', src: MEDIA_ASSETS.commandCenter, alt: 'Equipe na central de acompanhamento' },
+  {
+    label: 'Escolta Velada',
+    src: MEDIA_ASSETS.cargoEscort,
+    alt: 'Escolta descaracterizada com Corolla e Azera pretos sem adesivos ou giroscópios em rodovia',
+  },
+  {
+    label: 'Litoral RJ',
+    src: MEDIA_ASSETS.heroEscortHighway,
+    alt: 'Caminhão escoltado por sedãs Azera e Corolla pretos descaracterizados no litoral do Rio de Janeiro',
+  },
+  {
+    label: 'Drones',
+    src: MEDIA_ASSETS.droneSweep,
+    alt: 'Busca e varredura aérea com drone ao lado de Corolla preto descaracterizado',
+  },
 ];
 
 export function Escort3DViewport() {
@@ -38,11 +53,8 @@ export function Escort3DViewport() {
     const mount = canvasMountRef.current;
     if (!mount) return;
     let cancelled = false;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => {
-      controllerRef.current?.setPlaying(!motion.matches);
-      setPlaying(!motion.matches);
-    };
+    let isNearViewport = true;
+
     async function start(target: HTMLDivElement) {
       const report = (state: EscortSceneTelemetry) => {
         if (cancelled) return;
@@ -51,29 +63,34 @@ export function Escort3DViewport() {
         setUserOrbiting(state.userOrbiting);
       };
       try {
-        const renderer = await import('../three/escortScene');
+        const renderer = await escortSceneModulePromise;
         if (cancelled) return;
-        controllerRef.current = renderer.mountEscortScene(target, report);
+        const ctrl = renderer.mountEscortScene(target, report);
+        ctrl.setViewportVisible(isNearViewport);
+        controllerRef.current = ctrl;
       } catch {
         if (cancelled) return;
         target.replaceChildren();
         setView('unavailable');
         return;
       }
-      syncMotion();
       setView('ready');
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      void start(mount);
-    }, { rootMargin: '420px' });
+
+    void start(mount);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isNearViewport = entry.isIntersecting;
+        controllerRef.current?.setViewportVisible(isNearViewport);
+      },
+      { rootMargin: '450px' }
+    );
     observer.observe(mount);
-    motion.addEventListener('change', syncMotion);
+
     return () => {
       cancelled = true;
       observer.disconnect();
-      motion.removeEventListener('change', syncMotion);
       controllerRef.current?.dispose();
       controllerRef.current = null;
     };
@@ -121,18 +138,27 @@ export function Escort3DViewport() {
       className="flex w-full flex-col overflow-hidden rounded-sm border border-white/[0.12] bg-[#201e1a] shadow-2xl lg:h-full"
     >
       <div className="relative h-[285px] w-full overflow-hidden bg-[#131210] sm:h-[440px] lg:min-h-[500px] lg:flex-1">
-        <div ref={canvasMountRef} role="img" className="absolute inset-0" aria-label="Um caminhão de carga e uma viatura de escolta percorrem a rodovia em uma simulação 3D" />
-        {view !== 'ready' && (
+        <div
+          ref={canvasMountRef}
+          role="img"
+          className="absolute inset-0"
+          aria-label="Simulação 3D de escolta descaracterizada com sedãs Toyota Corolla preto e Hyundai Azera preto sem adesivos ou giroscópios na rodovia"
+        />
+        {view === 'unavailable' && (
           <div className="absolute inset-0 grid place-items-center">
-            <SafeImage src={photo.src} alt={photo.alt}
-              fallbackTitle="Escolta rodoviária" className="absolute inset-0 h-full w-full object-cover" />
+            <SafeImage
+              src={photo.src}
+              alt={photo.alt}
+              fallbackTitle="Escolta descaracterizada Corolla e Azera preto"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </div>
         )}
-        {view === 'ready' && <>
+        {view !== 'unavailable' && <>
         <div className="pointer-events-none relative z-10 flex items-start justify-between gap-2 p-2.5 sm:p-4">
           <div className="rounded-sm border border-white/14 bg-[#171613]/88 px-3 py-1.5 sm:px-3.5 sm:py-2">
             <p className="font-mono text-[10px] font-semibold tracking-[0.06em] text-[#edbd69] uppercase sm:text-[11px]">
-              {stage.label}
+              {stage.label} · Escolta Velada
             </p>
             <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">{stage.location}</p>
           </div>
@@ -151,7 +177,7 @@ export function Escort3DViewport() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 border-t border-amber-500/35 bg-[#171613]/94 px-3.5 py-2 text-white sm:px-4 sm:py-2.5">
             <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
             <p className="text-xs font-semibold sm:text-sm">
-              Carga entregue no destino final · Novo trajeto iniciando automaticamente
+              Operação concluída no destino final · Novo trajeto iniciando automaticamente
             </p>
           </div>
         ) : (
@@ -165,7 +191,7 @@ export function Escort3DViewport() {
 
       {view === 'unavailable' && (
         <div className="escort-gallery">
-          <p role="status">A simulação 3D está indisponível. Você pode explorar as fotos da operação.</p>
+          <p role="status">A simulação 3D está indisponível. Você pode explorar as fotos da escolta descaracterizada e drones.</p>
           <div role="group" aria-label="Fotos da operação">
             {gallery.map((item, index) => (
               <button type="button" key={item.src} aria-pressed={index === photoIndex}
@@ -174,7 +200,7 @@ export function Escort3DViewport() {
           </div>
         </div>
       )}
-      {view === 'ready' && (
+      {view !== 'unavailable' && (
       <div className="border-t border-white/[0.1] bg-[#201e1a] px-3.5 py-3.5 sm:px-4 sm:py-4">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <span className="font-mono text-[10px] font-semibold tracking-[0.06em] text-[#b5ac9e] uppercase whitespace-nowrap sm:text-[11px]">
@@ -198,8 +224,8 @@ export function Escort3DViewport() {
           <div
             role="group"
             aria-label="Ângulos de câmera 3D"
-            className={`grid gap-1 rounded-sm border border-white/[0.1] bg-[#2b2822] p-1 sm:flex sm:items-center ${
-              userOrbiting ? 'grid-cols-4' : 'grid-cols-3'
+            className={`grid gap-1 rounded-sm border border-white/[0.1] bg-[#2b2822] p-1 sm:flex sm:flex-wrap sm:items-center ${
+              userOrbiting ? 'grid-cols-3' : 'grid-cols-2'
             }`}
           >
             <Camera
@@ -241,11 +267,11 @@ export function Escort3DViewport() {
             <button
               type="button"
               onClick={handleRfScan}
-              aria-label="Ativar pulso de varredura RF no comboio"
+              aria-label="Ativar varredura por radiofrequência no comboio"
               className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-sm border border-[#edbd69]/50 bg-[#edbd69]/12 px-3.5 py-1 text-xs font-bold text-[#edbd69] whitespace-nowrap transition-colors hover:bg-[#edbd69]/22 sm:min-h-[36px]"
             >
               <Radar className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Pulso RF</span>
+              <span>Varredura RF</span>
             </button>
 
             <button

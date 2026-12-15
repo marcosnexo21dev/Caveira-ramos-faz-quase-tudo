@@ -38,8 +38,9 @@ export function OperationsCoverageSection({
             Como funciona o atendimento
           </h2>
           <p className="mt-3.5 text-[14px] leading-relaxed text-[#b5ac9e] sm:mt-4 sm:text-base">
-            Cada etapa é cronometrada, validada pela central própria 24h e reportada em tempo real
-            para sua gerenciadora de risco e seguradora.
+            Cada operação é coordenada pela central própria 24h com frota 100% descaracterizada
+            (Corolla e Azera pretos, sem adesivos ou giroscópios), apoio de drones e reporte
+            confidencial em tempo real.
           </p>
         </div>
 
@@ -78,7 +79,7 @@ export function OperationsCoverageSection({
                 </p>
               </div>
               <h3 className="font-display mt-2.5 text-[2rem] leading-[1.04] font-extrabold tracking-[0.01em] text-white uppercase sm:mt-3 sm:text-[2.65rem]">
-                Presença no Rio e coordenação nacional
+                Todo o Estado do Rio de Janeiro e Sudeste
               </h3>
             </div>
 

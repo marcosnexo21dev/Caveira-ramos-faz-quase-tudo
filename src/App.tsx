@@ -46,7 +46,9 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    const target = document.getElementById(location.hash.slice(1));
+    const rawId = location.hash.slice(1);
+    const targetId = rawId === 'consultorias' ? 'servicos' : rawId;
+    const target = document.getElementById(targetId);
     if (target && location.hash !== '#inicio') {
       target.scrollIntoView({ behavior: 'instant' });
     } else if (location.focus) {
@@ -94,6 +96,7 @@ export default function App() {
           <>
             <HeroSection onNavigate={navigate} />
             <ServicesSection
+              activeHash={location.hash}
               onSelectServiceForQuote={handleSelectServiceForQuote}
               onOpenServiceRoute={(serviceId) => navigate(getServicePath(serviceId))}
             />

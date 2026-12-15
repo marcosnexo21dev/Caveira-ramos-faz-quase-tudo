@@ -20,7 +20,7 @@ export function ProofSectorsSection({ onGoToContact }: ProofSectorsSectionProps)
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-[2px] w-8 bg-[#edbd69]" />
             <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#edbd69] uppercase">
-              Frotas e apólices
+              Atuação comprovada · Corporativo, VIP e Operações
             </p>
           </div>
           <h2
@@ -87,8 +87,9 @@ export function ProofSectorsSection({ onGoToContact }: ProofSectorsSectionProps)
                 Perguntas frequentes
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#b5ac9e]">
-                Entenda como integramos à sua seguradora, preservamos o sigilo de rota e atuamos em
-                acionamentos avulsos ou recorrentes.
+                Entenda como operamos escoltas descaracterizadas (Corolla e Azera preto, sem adesivos ou
+                giroscópios), transporte blindado VIP e turístico em todo o RJ, buscas com drones,
+                auditoria interna e consultorias especializadas.
               </p>
 
               <button

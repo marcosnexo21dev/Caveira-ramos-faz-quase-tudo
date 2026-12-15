@@ -37,9 +37,9 @@ export interface SavedProtocolRecord {
 }
 
 export const URGENCY_LABELS: Record<QuoteUrgency, string> = {
-  'contrato-sla': 'Contrato corporativo / SLA',
-  'escolta-agendada': 'Escolta agendada',
-  'acionamento-avulso': 'Acionamento avulso',
+  'contrato-sla': 'Contrato corporativo / Consultoria',
+  'escolta-agendada': 'Escolta velada ou Blindado agendado',
+  'acionamento-avulso': 'Atendimento avulso / Diária',
 };
 
 export const EMERGENCY_INCIDENT_LABELS: Record<EmergencyIncidentType, string> = {

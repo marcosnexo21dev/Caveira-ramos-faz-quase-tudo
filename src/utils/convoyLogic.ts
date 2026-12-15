@@ -1,4 +1,4 @@
-export type CameraPreset = 'convoy' | 'armored' | 'aerial';
+export type CameraPreset = 'convoy' | 'corolla' | 'azera' | 'armored' | 'aerial';
 
 export interface RouteStage {
   id: string;
@@ -21,31 +21,31 @@ export const ROUTE_STAGES: RouteStage[] = [
   {
     id: 'saida',
     label: 'Saída Escoltada',
-    location: 'Porto do Rio · Av. Brasil',
+    location: 'Aterro do Flamengo · Centro — RJ',
     minProgress: 0,
     maxProgress: 0.32,
-    speedKmh: 76,
+    speedKmh: 68,
   },
   {
     id: 'dutra',
-    label: 'Corredor Crítico',
-    location: 'Via Dutra · Baixada Fluminense',
+    label: 'Orla Monitorada',
+    location: 'Av. Atlântica · Zona Sul — Rio de Janeiro',
     minProgress: 0.32,
     maxProgress: 0.68,
-    speedKmh: 84,
+    speedKmh: 72,
   },
   {
     id: 'aproximacao',
     label: 'Aproximação Segura',
-    location: 'Arco Metropolitano · Zona Logística',
+    location: 'Botafogo · Corcovado — Rio de Janeiro',
     minProgress: 0.68,
     maxProgress: 0.96,
-    speedKmh: 62,
+    speedKmh: 58,
   },
   {
     id: 'destino',
     label: 'Destino Final Concluído',
-    location: 'Centro Logístico · Carga Entregue',
+    location: 'Base Segura · Rio de Janeiro — Carga Entregue',
     minProgress: 0.96,
     maxProgress: 1.01,
     speedKmh: 0,

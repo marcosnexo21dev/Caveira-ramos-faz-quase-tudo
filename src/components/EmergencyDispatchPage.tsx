@@ -80,7 +80,7 @@ export function EmergencyDispatchPage({ onNavigate }: EmergencyDispatchPageProps
                   Acionamento urgente 24h
                 </h1>
                 <p className="mt-2 max-w-xl text-sm text-[#b5ac9e]">
-                  Informe a ocorrência e um telefone para retorno.
+                  Despacho imediato da central 24h com veículos pretos descaracterizados (Corolla e Azera, sem adesivos ou giroscópios) e apoio aéreo com drones.
                 </p>
               </div>
 

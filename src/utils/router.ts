@@ -61,6 +61,6 @@ export function getRouteDocumentTitle(route: AppRoute): string {
     }
     case 'home':
     default:
-      return 'Caveira Pronta Resposta — Escolta Armada, Recuperação Veicular e Central 24h';
+      return 'Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta Descaracterizada, Blindados e Consultoria';
   }
 }

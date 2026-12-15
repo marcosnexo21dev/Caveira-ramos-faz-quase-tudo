@@ -1,7 +1,21 @@
 import { BRAND_INFO } from '../data/siteData.ts';
 
-export type OperationType = 'frota-leve' | 'carga-alto-valor' | 'locadora-associacao' | 'patrimonial-galpao';
-export type RiskScenario = 'roubo-rota' | 'jammer-sinal' | 'apropriacao' | 'sinistro-tombamento';
+export type OperationType =
+  | 'frota-leve'
+  | 'carga-alto-valor'
+  | 'locadora-associacao'
+  | 'patrimonial-galpao'
+  | 'executivo-turista-vip'
+  | 'consultoria-auditoria';
+
+export type RiskScenario =
+  | 'roubo-rota'
+  | 'jammer-sinal'
+  | 'apropriacao'
+  | 'sinistro-tombamento'
+  | 'protecao-vip-blindado'
+  | 'auditoria-drones';
+
 export type CoverageScope = 'grande-rio' | 'interior-rj' | 'sudeste' | 'nacional';
 export type FleetVolume = 'ate-20' | '21-100' | '101-500' | 'acima-500';
 
@@ -25,31 +39,35 @@ export interface DiagnosticRecommendation {
 }
 
 export const OPERATION_LABELS: Record<OperationType, string> = {
+  'carga-alto-valor': 'Escolta de cargas e operações rodoviárias',
+  'executivo-turista-vip': 'Executivos, famosos ou turistas em blindados',
+  'consultoria-auditoria': 'Segurança empresarial, consultoria ou auditoria',
   'frota-leve': 'Frota de veículos leves e utilitários',
-  'carga-alto-valor': 'Transporte de cargas secas ou alto valor',
   'locadora-associacao': 'Locadora ou proteção veicular',
-  'patrimonial-galpao': 'Galpão logístico e preservação patrimonial',
+  'patrimonial-galpao': 'Galpão logístico, indústria ou condomínio',
 };
 
 export const RISK_LABELS: Record<RiskScenario, string> = {
-  'roubo-rota': 'Roubo, furto ou desvio de rota',
-  'jammer-sinal': 'Bloqueio de sinal (jammer) e perda de rastreamento',
-  apropriacao: 'Apropriação indébita e recuperação de ativos',
-  'sinistro-tombamento': 'Tombamento, pane crítica e risco de saque',
+  'roubo-rota': 'Escolta velada (Corolla/Azera preto) e prevenção de roubo em rota',
+  'protecao-vip-blindado': 'Segurança pessoal, transporte blindado VIP ou turistas em todo o RJ',
+  'auditoria-drones': 'Auditoria/investigação interna, consultoria ou varredura com drones',
+  'jammer-sinal': 'Bloqueio de sinal (jammer), perda de rastreamento e busca aérea/RF',
+  apropriacao: 'Apropriação indébita e recuperação discreta de ativos',
+  'sinistro-tombamento': 'Tombamento, pane crítica e preservação de carga',
 };
 
 export const COVERAGE_LABELS: Record<CoverageScope, string> = {
-  'grande-rio': 'Capital, Grande Rio e Baixada Fluminense',
-  'interior-rj': 'Estado do RJ (Dutra, BR-040, BR-101, Sul Fluminense)',
+  'grande-rio': 'Capital RJ, Aeroportos (GIG/SDU) e Grande Rio',
+  'interior-rj': 'Todo o Estado do RJ (Lagos, Costa Verde, Serra, Dutra e BR-101)',
   sudeste: 'Corredor Sudeste (RJ · SP · MG · ES)',
-  nacional: 'Operação interestadual com cobertura nacional',
+  nacional: 'Operação interestadual ou consultoria nacional',
 };
 
 export const VOLUME_LABELS: Record<FleetVolume, string> = {
-  'ate-20': 'Até 20 veículos ou embarques/mês',
-  '21-100': '21 a 100 veículos ou embarques/mês',
-  '101-500': '101 a 500 veículos ou embarques/mês',
-  'acima-500': 'Acima de 500 ativos monitorados',
+  'ate-20': 'Atendimento pontual, diária VIP ou até 20 embarques/mês',
+  '21-100': '21 a 100 veículos, viagens ou diárias/mês',
+  '101-500': '101 a 500 ativos ou operação corporativa contínua',
+  'acima-500': 'Acima de 500 ativos ou contrato nacional dedicado',
 };
 
 export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecommendation {
@@ -58,6 +76,16 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
   const risk = answers.riskScenario ?? 'roubo-rota';
   const scope = answers.coverageScope ?? 'grande-rio';
   const volume = answers.fleetVolume ?? '21-100';
+
+  const isVipOrTourist =
+    risk === 'protecao-vip-blindado' ||
+    (ops.includes('executivo-turista-vip') && risk !== 'jammer-sinal' && risk !== 'sinistro-tombamento');
+  const isAuditOrConsulting =
+    risk === 'auditoria-drones' ||
+    (ops.includes('consultoria-auditoria') &&
+      risk !== 'jammer-sinal' &&
+      risk !== 'apropriacao' &&
+      risk !== 'sinistro-tombamento');
 
   const isHighRiskCargo = ops.includes('carga-alto-valor') || risk === 'jammer-sinal';
   const isHighVolume = volume === '101-500' || volume === 'acima-500';
@@ -68,22 +96,53 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
 
   if (risk === 'jammer-sinal') {
     recommendedServiceId = 'varredura-rf';
-    recommendedServiceLabel = 'Varredura por Radiofrequência (RF)';
-  } else if (risk === 'apropriacao' || (ops.includes('locadora-associacao') && !ops.includes('carga-alto-valor'))) {
+    recommendedServiceLabel = 'Varredura por Radiofrequência (RF) e Drones';
+  } else if (isVipOrTourist) {
+    if (scope === 'interior-rj') {
+      recommendedServiceId = 'transporte-turistas-rj';
+      recommendedServiceLabel = 'Transporte de Turistas em Todo o Estado do Rio de Janeiro';
+    } else if (ops.includes('consultoria-auditoria')) {
+      recommendedServiceId = 'seguranca-pessoal-empresarial';
+      recommendedServiceLabel = 'Segurança Pessoal e Empresarial';
+    } else {
+      recommendedServiceId = 'transporte-executivos-blindados';
+      recommendedServiceLabel = 'Transporte de Executivos e Famosos em Veículos Blindados';
+    }
+  } else if (isAuditOrConsulting) {
+    if (ops.includes('carga-alto-valor')) {
+      recommendedServiceId = 'consultoria-operacoes-rodoviarias';
+      recommendedServiceLabel = 'Consultoria em Operações Rodoviárias';
+    } else if (ops.includes('patrimonial-galpao') && risk === 'auditoria-drones') {
+      recommendedServiceId = 'buscas-varreduras-drones';
+      recommendedServiceLabel = 'Buscas e Varreduras com Drones';
+    } else if (ops.includes('patrimonial-galpao')) {
+      recommendedServiceId = 'consultoria-servicos';
+      recommendedServiceLabel = 'Consultoria em Serviços';
+    } else if (isHighVolume) {
+      recommendedServiceId = 'auditoria-investigacao-interna';
+      recommendedServiceLabel = 'Auditoria e Investigação Interna';
+    } else {
+      recommendedServiceId = 'consultoria-seguranca-privada';
+      recommendedServiceLabel = 'Consultoria em Segurança Privada';
+    }
+  } else if (
+    risk === 'apropriacao' ||
+    (ops.includes('locadora-associacao') && !ops.includes('carga-alto-valor'))
+  ) {
     recommendedServiceId = 'recuperacao-veicular';
     recommendedServiceLabel = 'Recuperação de Veículos e Frotas';
   } else if (isPreservationFocus) {
     recommendedServiceId = 'preservacao-sinistro';
     recommendedServiceLabel = 'Preservação de Carga e Sinistros';
-  } else if (ops.includes('carga-alto-valor') && (scope === 'sudeste' || scope === 'nacional')) {
+  } else if (ops.includes('carga-alto-valor')) {
     recommendedServiceId = 'escolta-preventiva';
-    recommendedServiceLabel = 'Escolta e Apoio Preventivo em Rota';
+    recommendedServiceLabel = 'Escolta Descaracterizada (Corolla e Azera Preto)';
   }
 
   const priorityLevel: DiagnosticRecommendation['priorityLevel'] =
-    isHighRiskCargo || isHighVolume
+    isHighRiskCargo || isHighVolume || isVipOrTourist
       ? 'Crítico · Alta Exposição'
-      : scope === 'sudeste' || scope === 'nacional'
+      : scope === 'sudeste' || scope === 'nacional' || isAuditOrConsulting
       ? 'Estratégico · Operação Contínua'
       : 'Essencial · Sob Demanda';
 
@@ -91,24 +150,41 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
     scope === 'grande-rio'
       ? 'Chegada média < 22 min · Despacho em até 3 min'
       : scope === 'interior-rj'
-      ? 'Chegada média 22–35 min · Despacho imediato 24h'
+      ? 'Cobertura integral no Estado do RJ · Central 24h'
       : 'Acionamento em até 3 min com coordenação interestadual 24/7';
 
-  const protocolCode = isHighRiskCargo
+  const protocolCode = isVipOrTourist
+    ? 'PR-VIP-BLINDADO'
+    : isAuditOrConsulting
+    ? 'PR-INTELIGÊNCIA'
+    : isHighRiskCargo
     ? 'PR-TÁTICO-RF'
     : isPreservationFocus
     ? 'PR-PRESERVAÇÃO'
     : 'PR-RECUPERAÇÃO';
 
-  const planTitle = isHighRiskCargo
-    ? 'Protocolo Tático Integrado com Varredura RF e Escolta'
+  const planTitle = isVipOrTourist
+    ? 'Protocolo Executivo Blindado e Segurança Pessoal Discreta'
+    : isAuditOrConsulting
+    ? 'Protocolo de Consultoria, Auditoria Interna e Varredura com Drones'
+    : isHighRiskCargo
+    ? 'Protocolo de Escolta Descaracterizada (Corolla/Azera Preto) com Drones e RF'
     : isPreservationFocus
     ? 'Protocolo de Pronta Resposta e Preservação de Sinistros'
     : 'Protocolo de Pronta Resposta e Recuperação Veicular 24h';
 
-  const technologies: string[] = ['Central de Comando 24/7', 'Despacho Georreferenciado'];
+  const technologies: string[] = [
+    'Central de Comando 24/7',
+    'Corolla e Azera Pretos Descaracterizados (Sem Adesivos/Giroscópios)',
+  ];
+  if (isVipOrTourist) {
+    technologies.push('Blindagem Certificada Nível III-A');
+  }
   if (risk === 'jammer-sinal' || ops.includes('carga-alto-valor')) {
     technologies.push('Antenas Direcionais RF (Anti-Jammer)');
+    technologies.push('Drones de Varredura Aérea');
+  } else if (isAuditOrConsulting) {
+    technologies.push('Drones de Varredura e Inteligência Probatória');
   }
   if (ops.includes('carga-alto-valor') || scope === 'sudeste' || scope === 'nacional') {
     technologies.push('Integração com Gerenciadora de Risco');
@@ -118,16 +194,20 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
   const deliverables: string[] = [
     `Foco principal: ${recommendedServiceLabel}`,
     `Cobertura configurada para ${COVERAGE_LABELS[scope]}`,
-    'Acionamento direto com confirmação de saída e atualização contínua em campo',
-    'Relatório técnico fotográfico e cronológico para seguradora e compliance',
+    'Operação 100% discreta em veículos pretos descaracterizados, sem adesivos ou giroscópios',
+    'Documentação técnica confidencial com conformidade LGPD e opção de NDA',
   ];
 
   if (risk === 'jammer-sinal') {
-    deliverables.splice(1, 0, 'Varredura ativa por radiofrequência para localização sob bloqueadores GPS/GSM');
+    deliverables.splice(
+      1,
+      0,
+      'Varredura ativa por radiofrequência e drones para localização sob bloqueadores GPS/GSM'
+    );
   }
 
   const opsText = ops.map((op) => OPERATION_LABELS[op]).join(', ');
-  const summaryText = `Diagnóstico ${protocolCode} — Operação: ${opsText} | Risco principal: ${RISK_LABELS[risk]} | Região: ${COVERAGE_LABELS[scope]} | Volume: ${VOLUME_LABELS[volume]}. Recomendação: ${planTitle}.`;
+  const summaryText = `Diagnóstico ${protocolCode} — Operação: ${opsText} | Cenário: ${RISK_LABELS[risk]} | Região: ${COVERAGE_LABELS[scope]} | Escala: ${VOLUME_LABELS[volume]}. Recomendação: ${planTitle}.`;
 
   return {
     protocolCode,

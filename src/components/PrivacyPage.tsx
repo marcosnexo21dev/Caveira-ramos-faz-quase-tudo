@@ -35,9 +35,10 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
         </h1>
 
         <p className="mt-4 text-base leading-relaxed text-[#b5ac9e]">
-          Na <strong className="text-white">{BRAND_INFO.name}</strong>, entendemos que dados de
-          rotas, janelas de embarque, placas de veículos e perfis de carga são informações sensíveis
-          de segurança. Esta página detalha como protegemos cada dado informado neste site.
+          Na <strong className="text-white">{BRAND_INFO.name}</strong>, entendemos que agendas de
+          executivos, famosos e turistas, escopos de consultoria, apurações de auditoria e
+          investigação interna, rotas e perfis de carga são informações altamente sensíveis. Esta
+          página detalha como protegemos cada dado informado neste site.
         </p>
 
         <div className="mt-10 space-y-8 border-t border-white/[0.09] pt-8 text-sm leading-relaxed text-[#dfd7ca] sm:text-base">
@@ -53,13 +54,14 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
 
           <section>
             <h2 className="text-lg font-extrabold text-white">
-              2. Confidencialidade de rotas e acordo de sigilo (NDA)
+              2. Confidencialidade operacional, agendas VIP, auditorias e NDA
             </h2>
             <p className="mt-2">
-              Nenhum dado de carga, origem, destino ou placa é compartilhado com terceiros fora do
-              estrito escopo da operação autorizada pelo contratante (como forças policiais ou
-              gerenciadora de risco formalmente indicada na apólice). Contratos corporativos podem
-              incluir Termo de Confidencialidade (NDA) específico.
+              Nenhum dado de passageiro, itinerário executivo ou turístico, auditoria interna,
+              consultoria, origem, destino ou placa é compartilhado com terceiros fora do estrito
+              escopo da operação autorizada pelo contratante (como forças policiais ou gerenciadora de
+              risco formalmente indicada). Contratos corporativos e atendimentos VIP incluem opção de
+              Termo de Confidencialidade (NDA) específico.
             </p>
           </section>
 

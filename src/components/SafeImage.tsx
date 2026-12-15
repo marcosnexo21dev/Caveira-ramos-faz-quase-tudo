@@ -29,6 +29,8 @@ export function SafeImage({ src, alt, fallbackTitle, className = '', priority = 
     <img
       src={src}
       alt={alt}
+      width={1120}
+      height={625}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding={priority ? 'sync' : 'async'}

@@ -48,3 +48,65 @@ test('buildWhatsAppUrl targets the configured Rio de Janeiro contact number with
   assert.ok(url.startsWith('https://wa.me/5521996101925?text='));
   assert.ok(url.includes('pronta%20resposta'));
 });
+
+test('evaluateDiagnostic recommends armored VIP/tourist protocols and internal audit/consulting', () => {
+  const vip = evaluateDiagnostic({
+    operationTypes: ['executivo-turista-vip'],
+    riskScenario: 'protecao-vip-blindado',
+    coverageScope: 'grande-rio',
+    fleetVolume: 'ate-20',
+  });
+  assert.equal(vip.protocolCode, 'PR-VIP-BLINDADO');
+  assert.equal(vip.recommendedServiceId, 'transporte-executivos-blindados');
+  assert.ok(vip.technologies.includes('Blindagem Certificada Nível III-A'));
+
+  const tourist = evaluateDiagnostic({
+    operationTypes: ['executivo-turista-vip'],
+    riskScenario: 'protecao-vip-blindado',
+    coverageScope: 'interior-rj',
+    fleetVolume: 'ate-20',
+  });
+  assert.equal(tourist.recommendedServiceId, 'transporte-turistas-rj');
+
+  const audit = evaluateDiagnostic({
+    operationTypes: ['consultoria-auditoria'],
+    riskScenario: 'auditoria-drones',
+    coverageScope: 'nacional',
+    fleetVolume: '101-500',
+  });
+  assert.equal(audit.protocolCode, 'PR-INTELIGÊNCIA');
+  assert.equal(audit.recommendedServiceId, 'auditoria-investigacao-interna');
+
+  const servicesConsulting = evaluateDiagnostic({
+    operationTypes: ['consultoria-auditoria', 'patrimonial-galpao'],
+    riskScenario: 'roubo-rota',
+    coverageScope: 'grande-rio',
+    fleetVolume: '21-100',
+  });
+  assert.equal(servicesConsulting.recommendedServiceId, 'consultoria-servicos');
+
+  const highwayConsulting = evaluateDiagnostic({
+    operationTypes: ['consultoria-auditoria', 'carga-alto-valor'],
+    riskScenario: 'auditoria-drones',
+    coverageScope: 'sudeste',
+    fleetVolume: '21-100',
+  });
+  assert.equal(highwayConsulting.recommendedServiceId, 'consultoria-operacoes-rodoviarias');
+
+  const drones = evaluateDiagnostic({
+    operationTypes: ['consultoria-auditoria', 'patrimonial-galpao'],
+    riskScenario: 'auditoria-drones',
+    coverageScope: 'grande-rio',
+    fleetVolume: '21-100',
+  });
+  assert.equal(drones.recommendedServiceId, 'buscas-varreduras-drones');
+
+  const unmarkedEscort = evaluateDiagnostic({
+    operationTypes: ['carga-alto-valor'],
+    riskScenario: 'roubo-rota',
+    coverageScope: 'grande-rio',
+    fleetVolume: '21-100',
+  });
+  assert.equal(unmarkedEscort.recommendedServiceId, 'escolta-preventiva');
+  assert.match(unmarkedEscort.recommendedServiceLabel, /Corolla e Azera Preto/);
+});

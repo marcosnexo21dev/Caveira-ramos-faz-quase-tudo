@@ -21,14 +21,18 @@ interface DiagnosticSectionProps {
 }
 
 const OPERATION_OPTIONS: OperationType[] = [
-  'frota-leve',
   'carga-alto-valor',
+  'executivo-turista-vip',
+  'consultoria-auditoria',
+  'frota-leve',
   'locadora-associacao',
   'patrimonial-galpao',
 ];
 
 const RISK_OPTIONS: RiskScenario[] = [
   'roubo-rota',
+  'protecao-vip-blindado',
+  'auditoria-drones',
   'jammer-sinal',
   'apropriacao',
   'sinistro-tombamento',
@@ -113,7 +117,9 @@ export function DiagnosticSection({ onApplyRecommendationToQuote }: DiagnosticSe
               Qual serviço atende à sua operação?
             </h2>
             <p className="mt-3.5 text-[14px] leading-relaxed text-[#5e574c] sm:mt-4 sm:text-base">
-              Responda a quatro perguntas sobre sua frota, sua região e o tipo de atendimento que procura. Você pode levar a recomendação direto para uma proposta.
+              Responda a quatro perguntas sobre sua necessidade — segurança pessoal e empresarial,
+              escolta descaracterizada, blindados VIP/turistas no RJ, drones, auditoria interna ou
+              consultoria — e leve a recomendação direto para uma proposta.
             </p>
 
             <div className="mt-6 space-y-1.5 border-t border-[#dfd7ca] pt-5 text-xs font-semibold text-[#5e574c] sm:mt-8 sm:space-y-2 sm:pt-6">
@@ -231,10 +237,10 @@ export function DiagnosticSection({ onApplyRecommendationToQuote }: DiagnosticSe
                   {step === 3 && (
                     <div>
                       <h3 className="text-xl font-extrabold tracking-[-0.02em] text-[#171613]">
-                        Em qual região sua frota ou carga mais circula?
+                        Qual é a abrangência geográfica do atendimento ou operação?
                       </h3>
                       <p className="mt-1.5 text-sm text-[#5e574c]">
-                        Usamos essa informação para estimar o SLA e a malha de despacho.
+                        Usamos essa informação para dimensionar equipes, blindados, drones e SLA de resposta.
                       </p>
 
                       <div className="mt-5 grid grid-cols-1 gap-2.5">
@@ -268,10 +274,10 @@ export function DiagnosticSection({ onApplyRecommendationToQuote }: DiagnosticSe
                   {step === 4 && (
                     <div>
                       <h3 className="text-xl font-extrabold tracking-[-0.02em] text-[#171613]">
-                        Qual o volume mensal de veículos ou embarques?
+                        Qual é a frequência ou escala estimada da sua demanda?
                       </h3>
                       <p className="mt-1.5 text-sm text-[#5e574c]">
-                        Dimensionamos atendimento avulso, pacote mensal ou célula dedicada.
+                        Dimensionamos diárias pontuais, projetos consultivos, pacotes mensais ou operação dedicada 24/7.
                       </p>
 
                       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">

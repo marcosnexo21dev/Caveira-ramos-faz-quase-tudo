@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Soluções', path: '/', hash: '#servicos' },
+  { label: 'Consultorias', path: '/', hash: '#consultorias' },
   { label: 'Escolta 3D', path: '/', hash: '#escolta-3d' },
   { label: 'Operação', path: '/', hash: '#operacao' },
   { label: 'Cobertura', path: '/', hash: '#cobertura' },
@@ -83,7 +84,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           >
             <img
               src={MEDIA_ASSETS.logo}
-              alt="Caveira Pronta Resposta — Escolta de Valores e Escolta Empresarial"
+              alt="Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta Descaracterizada e Blindados"
               width="460" height="167" className="h-11 w-auto object-contain sm:h-[3.2rem]"
             />
           </a>

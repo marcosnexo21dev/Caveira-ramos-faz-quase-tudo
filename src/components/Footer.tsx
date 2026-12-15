@@ -34,22 +34,23 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 <img
                   src={MEDIA_ASSETS.logo}
-                  alt="Caveira Pronta Resposta — Escolta de Valores e Escolta Empresarial"
+                  alt="Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta e Blindados"
                   className="h-14 w-auto object-contain sm:h-16"
                 />
               </a>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b5ac9e]">
-                Central 24 horas de pronta resposta tática, escolta de valores, escolta empresarial,
-                recuperação veicular com radiofrequência e preservação de cargas.
+                Segurança pessoal e empresarial, escolta velada com Corolla e Azera pretos
+                descaracterizados (sem adesivos ou giroscópios), transporte blindado de executivos,
+                famosos e turistas em todo o RJ, buscas com drones, auditoria interna e consultoria.
               </p>
               <p className="mt-4 text-xs text-[#6b6357]">{BRAND_INFO.coverageSummary}</p>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="md:col-span-5">
               <h2 className="font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
-                Soluções
+                Soluções e Consultorias
               </h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-[13px] leading-snug sm:grid-cols-2">
                 {SERVICES.map((service) => (
                   <li key={service.id}>
                     <a
@@ -64,83 +65,85 @@ export function Footer({ onNavigate }: FooterProps) {
               </ul>
             </div>
 
-            <div className="md:col-span-2">
-              <h2 className="font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
-                Institucional
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href="/#escolta-3d"
-                    onClick={(e) => handleLink(e, '/', '#escolta-3d')}
-                    className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
-                  >
-                    Simulação 3D
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#cobertura"
-                    onClick={(e) => handleLink(e, '/', '#cobertura')}
-                    className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
-                  >
-                    Malha de cobertura
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#duvidas"
-                    onClick={(e) => handleLink(e, '/', '#duvidas')}
-                    className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
-                  >
-                    Dúvidas frequentes
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/acionamento-24h"
-                    onClick={(e) => handleLink(e, '/acionamento-24h')}
-                    className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
-                  >
-                    Acionamento 24h
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/privacidade"
-                    onClick={(e) => handleLink(e, '/privacidade')}
-                    className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
-                  >
-                    Sigilo e LGPD
-                  </a>
-                </li>
-              </ul>
-            </div>
+            <div className="space-y-8 md:col-span-3">
+              <div>
+                <h2 className="font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
+                  Contato direto 24h
+                </h2>
+                <ul className="mt-4 space-y-2 text-sm">
+                  <li>
+                    <a
+                      href={`tel:+${BRAND_INFO.phoneE164}`}
+                      className="font-mono font-bold tabular-nums text-white transition-colors hover:text-[#edbd69]"
+                    >
+                      {BRAND_INFO.phoneDisplay}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={`mailto:${BRAND_INFO.email}`}
+                      className="break-all text-[#b5ac9e] transition-colors hover:text-white"
+                    >
+                      {BRAND_INFO.email}
+                    </a>
+                  </li>
+                  <li className="text-[#b5ac9e]">Base: {BRAND_INFO.headquarters}</li>
+                  <li className="text-xs text-[#6b6357]">Central própria: 24h · 7 dias/semana</li>
+                </ul>
+              </div>
 
-            <div className="md:col-span-3">
-              <h2 className="font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
-                Contato direto
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <a
-                    href={`tel:+${BRAND_INFO.phoneE164}`}
-                    className="font-mono font-bold tabular-nums text-white transition-colors hover:text-[#edbd69]"
-                  >
-                    {BRAND_INFO.phoneDisplay}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${BRAND_INFO.email}`}
-                    className="break-all text-[#b5ac9e] transition-colors hover:text-white"
-                  >
-                    {BRAND_INFO.email}
-                  </a>
-                </li>
-                <li className="text-[#b5ac9e]">Base: {BRAND_INFO.headquarters}</li>
-                <li className="text-[#6b6357]">Central própria: 24 horas · 7 dias/semana</li>
-              </ul>
+              <div>
+                <h2 className="font-mono text-xs font-bold tracking-[0.12em] text-white uppercase">
+                  Institucional
+                </h2>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                  <li>
+                    <a
+                      href="/#escolta-3d"
+                      onClick={(e) => handleLink(e, '/', '#escolta-3d')}
+                      className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
+                    >
+                      Escolta 3D
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#cobertura"
+                      onClick={(e) => handleLink(e, '/', '#cobertura')}
+                      className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
+                    >
+                      Cobertura RJ
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#duvidas"
+                      onClick={(e) => handleLink(e, '/', '#duvidas')}
+                      className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
+                    >
+                      Dúvidas
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/acionamento-24h"
+                      onClick={(e) => handleLink(e, '/acionamento-24h')}
+                      className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
+                    >
+                      Acionamento 24h
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/privacidade"
+                      onClick={(e) => handleLink(e, '/privacidade')}
+                      className="text-[#b5ac9e] transition-colors hover:text-[#edbd69]"
+                    >
+                      Sigilo e LGPD
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -155,7 +158,6 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
       </footer>
 
-      {/* At the foot of the page so the controls never cover the content. */}
       <nav
         aria-label="Navegação rápida mobile"
         className="footer-shortcuts"
@@ -199,7 +201,6 @@ export function Footer({ onNavigate }: FooterProps) {
         </a>
       </nav>
 
-      {/* Desktop floating WhatsApp button */}
       <a
         href={quickWhatsApp}
         target="_blank"

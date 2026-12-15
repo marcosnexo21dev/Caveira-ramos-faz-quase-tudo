@@ -10,18 +10,21 @@ interface EscortShowcaseSectionProps {
 const CONVOY_PILLARS = [
   {
     number: '01',
-    title: 'Planejamento da rota',
-    description: 'A equipe comercial avalia origem, destino, tipo de carga e janela de entrega.',
+    title: 'Carros 100% descaracterizados',
+    description:
+      'Operamos com Toyota Corolla e Hyundai Azera pretos sem adesivos e sem giroscópios, preservando total discrição.',
   },
   {
     number: '02',
-    title: 'Acompanhamento no trajeto',
-    description: 'A central acompanha o deslocamento e mantém um ponto de contato para a transportadora.',
+    title: 'Varredura com Drones e RF 24h',
+    description:
+      'A central acompanha o deslocamento em tempo real com apoio aéreo de drones e inteligência anti-jammer.',
   },
   {
     number: '03',
-    title: 'Confirmação da entrega',
-    description: 'Ao chegar ao destino, a equipe registra a conclusão da viagem.',
+    title: 'Consultoria rodoviária e entrega',
+    description:
+      'Rota, janelas e paradas são validadas previamente, com registro formal na chegada ao destino.',
   },
 ];
 
@@ -41,19 +44,19 @@ export function EscortShowcaseSection({
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-[2px] w-8 bg-[#edbd69]" />
               <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#edbd69] uppercase">
-                Na estrada
+                Escolta velada · Sem adesivos e sem giroscópios
               </p>
             </div>
             <h2
               id="escolta-3d-heading"
               className="font-display mt-2.5 text-[2rem] leading-[1.03] font-extrabold tracking-[0.01em] text-white uppercase sm:text-[2.75rem] sm:leading-[1.02]"
             >
-              Acompanhe uma escolta em 3D
+              Escolta 3D com Corolla e Azera preto
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#b5ac9e]">
-            Veja o trajeto do caminhão e da viatura. Arraste a cena para girar ou escolha uma das três câmeras.
+            Nossas escoltas são feitas com Toyota Corolla e Hyundai Azera pretos totalmente descaracterizados, sem adesivos e sem giroscópios. Arraste a cena em 360° ou alterne as câmeras.
           </p>
         </div>
 
@@ -65,14 +68,13 @@ export function EscortShowcaseSection({
           <div className="flex flex-col justify-between rounded-sm border border-white/[0.1] bg-[#201e1a] p-5 sm:p-8 lg:col-span-4">
             <div>
               <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#edbd69] uppercase">
-                Para sua empresa
+                Doutrina velada
               </p>
               <h3 className="mt-2 text-xl font-extrabold tracking-[-0.02em] text-white">
-                Da cotação à entrega
+                Discrição máxima do embarque ao destino
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#b5ac9e]">
-                Dimensionamos viaturas, agentes e janelas conforme o perfil da carga e as cláusulas
-                da sua apólice.
+                Sem adesivos ostensivos nem giroscópios: sedãs executivos pretos blindados e descaracterizados que protegem cargas, valores e executivos sem atrair atenção na via.
               </p>
 
               <ol className="mt-6 divide-y divide-white/[0.08] border-t border-white/[0.08]">
@@ -98,7 +100,7 @@ export function EscortShowcaseSection({
                 onClick={onSelectEscortQuote}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-[#edbd69] px-5 py-3 text-sm font-bold text-[#171613] transition-colors hover:bg-[#e4ac52]"
               >
-                Cotar escolta para sua rota
+                Cotar escolta descaracterizada
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
 
@@ -108,7 +110,7 @@ export function EscortShowcaseSection({
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm border border-white/15 bg-[#2b2822] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#edbd69] hover:text-[#edbd69]"
               >
                 <PhoneCall className="h-3.5 w-3.5 text-[#edbd69]" aria-hidden="true" />
-                Escolta de última hora · {BRAND_INFO.phoneDisplay}
+                Plantão 24h · {BRAND_INFO.phoneDisplay}
               </button>
             </div>
           </div>

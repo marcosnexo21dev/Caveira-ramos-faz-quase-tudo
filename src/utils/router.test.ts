@@ -32,6 +32,38 @@ test('getServicePath and getRouteDocumentTitle return accurate metadata', () => 
   assert.match(getRouteDocumentTitle({ page: 'privacy' }), /LGPD/);
   assert.match(
     getRouteDocumentTitle({ page: 'service', serviceId: 'escolta-preventiva' }),
-    /Escolta Blindada e Preventiva/
+    /Escolta Descaracterizada/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'seguranca-pessoal-empresarial' }),
+    /Segurança Pessoal e Empresarial/i
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'consultoria-seguranca-privada' }),
+    /Consultoria em Segurança Privada/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'consultoria-operacoes-rodoviarias' }),
+    /Consultoria em Operações Rodoviárias/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'consultoria-servicos' }),
+    /Consultoria em Serviços/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'transporte-executivos-blindados' }),
+    /Transporte de Executivos e Famosos em Veículos Blindados/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'transporte-turistas-rj' }),
+    /Transporte de Turistas em Todo o Estado do Rio de Janeiro/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'buscas-varreduras-drones' }),
+    /Buscas e Varreduras com Drones/
+  );
+  assert.match(
+    getRouteDocumentTitle({ page: 'service', serviceId: 'auditoria-investigacao-interna' }),
+    /Auditoria e Investigação Interna/i
   );
 });

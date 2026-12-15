@@ -115,9 +115,15 @@ export function ServiceDetailPage({
 
             <div className="mt-8 border-t border-white/[0.09] pt-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#b5ac9e]">
-                Integração com gerenciadoras de risco e seguradoras
+                {service.category === 'escolta-operacoes' || service.id === 'consultoria-operacoes-rodoviarias'
+                  ? 'Integração com gerenciadoras de risco e seguradoras'
+                  : 'Governança, sigilo operacional e integração'}
               </p>
-              <p className="mt-2 text-sm text-[#dfd7ca]">{RISK_MANAGERS.join(' · ')}</p>
+              <p className="mt-2 text-sm text-[#dfd7ca]">
+                {service.category === 'escolta-operacoes' || service.id === 'consultoria-operacoes-rodoviarias'
+                  ? RISK_MANAGERS.join(' · ')
+                  : 'Acordo de Confidencialidade (NDA) · Conformidade LGPD · Frota Preta 100% Descaracterizada · Central Própria 24/7'}
+              </p>
             </div>
           </div>
 
@@ -130,8 +136,8 @@ export function ServiceDetailPage({
               {service.sla}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#5e574c]">
-              Dimensionamos contrato recorrente ou acionamento avulso conforme a exigência da sua
-              apólice e das suas rotas.
+              Dimensionamos contratos corporativos, projetos de consultoria ou auditoria interna,
+              diárias de blindados/turismo no RJ e escoltas veladas sob demanda.
             </p>
 
             <div className="mt-6 space-y-3">

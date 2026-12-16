@@ -2,7 +2,7 @@ export const BRAND_INFO = {
   name: 'Caveira Pronta Resposta',
   shortName: 'Caveira',
   tagline:
-    'Segurança Pessoal e Empresarial · Escolta Descaracterizada · Blindados · Drones e Consultoria',
+    'Consultoria em Segurança Pessoal e Empresarial · Blindados · Escolta Descaracterizada · Drones e Auditoria',
   phoneDisplay: '(21) 99610-1925',
   phoneE164: '5521996101925',
   email: 'contato@caveira.prontaresposta.com',
@@ -47,7 +47,7 @@ export const QUICK_ROUTE_PRESETS = [
   'Escolta descaracterizada com Corolla/Azera preto (sem adesivos e sem giroscópio) no RJ',
   'Transporte de executivos e famosos em veículos blindados descaracterizados',
   'Transporte seguro de turistas pelo Estado do Rio de Janeiro (Capital, Lagos, Costa Verde ou Serra)',
-  'Consultoria em segurança privada, operações rodoviárias, drones ou auditoria interna',
+  'Consultoria em segurança pessoal e empresarial, segurança privada, operações rodoviárias ou auditoria interna',
 ] as const;
 
 export type ServiceCategory =
@@ -76,7 +76,7 @@ export interface ServiceItem {
 
 export const SERVICE_CATEGORIES: Array<{ id: ServiceCategory; label: string }> = [
   { id: 'todos', label: 'Todas' },
-  { id: 'seguranca-blindados', label: 'Segurança e Blindados' },
+  { id: 'seguranca-blindados', label: 'Consultoria Pessoal e Blindados' },
   { id: 'escolta-operacoes', label: 'Escolta e Pronta Resposta' },
   { id: 'drones-auditoria', label: 'Drones, RF e Auditoria' },
   { id: 'consultoria', label: 'Consultorias' },
@@ -84,8 +84,32 @@ export const SERVICE_CATEGORIES: Array<{ id: ServiceCategory; label: string }> =
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'escolta-preventiva',
+    id: 'seguranca-pessoal-empresarial',
     number: '01',
+    title: 'Consultoria em Segurança Pessoal e Empresarial',
+    category: 'seguranca-blindados',
+    categoryLabel: 'Consultoria executiva · Diagnóstico, prevenção e protocolos corporativos',
+    summary:
+      'Consultoria especializada em segurança pessoal e empresarial para executivos, empresários, famílias, sedes corporativas, plantas industriais e eventos — com análise de risco, protocolos preventivos, logística executiva discreta e coordenação estratégica 24h.',
+    sla: 'Consultoria Especializada · 24/7',
+    idealFor: 'Empresários, diretorias, multinacionais, escritórios corporativos, eventos VIP e instalações críticas.',
+    responseGuarantee:
+      'Consultores especializados, planejamento preventivo sob sigilo (NDA), matriz de vulnerabilidades e apoio logístico executivo descaracterizado.',
+    image: MEDIA_ASSETS.personalCorporateSecurity,
+    imageAlt:
+      'Consultores em segurança pessoal e empresarial em trajes executivos orientando diretor próximo a sedã Toyota Corolla preto descaracterizado',
+    featured: true,
+    deliverables: [
+      'Consultoria em segurança pessoal para agendas executivas, deslocamentos estratégicos, viagens e eventos',
+      'Consultoria em segurança empresarial com diagnóstico de perímetro, controle de acesso, governança e prevenção de perdas',
+      'Planejamento de protocolos de contingência, orientação preventiva 24h e integração com logística blindada discreta',
+    ],
+    protocolNote:
+      'Atuação estritamente consultiva, preventiva e estratégica, dimensionada sob medida com confidencialidade (NDA) e total conformidade legal.',
+  },
+  {
+    id: 'escolta-preventiva',
+    number: '02',
     title: 'Escolta Descaracterizada (Corolla e Azera Preto)',
     category: 'escolta-operacoes',
     categoryLabel: 'Carros descaracterizados · Sem adesivos e sem giroscópios',
@@ -108,30 +132,6 @@ export const SERVICES: ServiceItem[] = [
       'A postura descaracterizada evita chamar atenção para o ativo escoltado e preserva a vantagem estratégica em corredores urbanos e rodoviários.',
   },
   {
-    id: 'seguranca-pessoal-empresarial',
-    number: '02',
-    title: 'Segurança Pessoal e Empresarial',
-    category: 'seguranca-blindados',
-    categoryLabel: 'Proteção executiva · Patrimônio corporativo',
-    summary:
-      'Proteção aproximada para executivos, empresários, famílias e autoridades, aliada à segurança empresarial estratégica para sedes corporativas, plantas industriais, eventos e ativos críticos.',
-    sla: 'Dedicação exclusiva 24/7',
-    idealFor: 'Empresários, diretorias, multinacionais, escritórios corporativos, eventos VIP e instalações críticas.',
-    responseGuarantee:
-      'Agentes altamente capacitados, postura executiva discreta, veículos pretos descaracterizados e protocolo sob sigilo (NDA).',
-    image: MEDIA_ASSETS.personalCorporateSecurity,
-    imageAlt:
-      'Especialistas de segurança pessoal e empresarial em trajes executivos acompanhando diretor até sedã Toyota Corolla preto descaracterizado',
-    featured: true,
-    deliverables: [
-      'Proteção pessoal aproximada e avançada de segurança em agendas executivas, viagens e eventos',
-      'Segurança empresarial integrada com análise de perímetro, controle de acesso e prevenção de perdas',
-      'Apoio imediato da central de inteligência 24h e frota executiva preta descaracterizada',
-    ],
-    protocolNote:
-      'Operações dimensionadas sob medida com confidencialidade estrita, discrição visual e conformidade legal.',
-  },
-  {
     id: 'transporte-executivos-blindados',
     number: '03',
     title: 'Transporte de Executivos e Famosos em Veículos Blindados',
@@ -145,10 +145,10 @@ export const SERVICES: ServiceItem[] = [
       'Pontualidade rigorosa, rotas principais e de contingência mapeadas e embarque/desembarque protegido.',
     image: MEDIA_ASSETS.executiveArmored,
     imageAlt:
-      'Sedã executivo blindado Hyundai Azera preto descaracterizado em recepção VIP noturna no Rio de Janeiro com motorista de segurança executiva',
+      'Sedã executivo blindado Hyundai Azera preto descaracterizado em recepção VIP noturna no Rio de Janeiro com motorista executivo especializado',
     deliverables: [
       'Veículos blindados certificados Nível III-A (Corolla, Azera e frota executiva preta 100% descaracterizada)',
-      'Condutores de segurança treinados em direção defensiva/evasiva e protocolos de proteção VIP',
+      'Condutores executivos treinados em direção defensiva/evasiva e protocolos de atendimento VIP',
       'Coordenação completa com aeroportos (GIG/SDU/aviação executiva), hotéis, emissoras e arenas de eventos',
     ],
     protocolNote:
@@ -460,9 +460,9 @@ export const COVERAGE_REGIONS: CoverageRegion[] = [
     sla: '15 a 22 min',
     corridors: ['Aeroportos GIG / SDU e Pier Mauá', 'Av. Brasil · Linha Vermelha · Linha Amarela', 'Zona Sul, Centro, Barra e Recreio'],
     assets:
-      'Corolla e Azera pretos blindados e descaracterizados (sem adesivos ou giroscópios), segurança pessoal, receptivo turístico e drones',
+      'Consultoria em segurança pessoal e empresarial, Corolla e Azera pretos blindados e descaracterizados (sem adesivos ou giroscópios), receptivo turístico e drones',
     highlights:
-      'Atendimento imediato para transporte blindado de executivos, famosos e turistas, segurança empresarial e escolta velada nos acessos da Capital.',
+      'Atendimento imediato para consultoria em segurança pessoal e empresarial, transporte blindado de executivos, famosos e turistas e escolta velada nos acessos da Capital.',
     x: 218,
     y: 196,
   },
@@ -512,7 +512,7 @@ export const COVERAGE_REGIONS: CoverageRegion[] = [
     sla: 'Coordenação 24/7',
     corridors: ['Corredor RJ–SP (Via Dutra)', 'Corredor RJ–MG (BR-040)', 'Projetos de Consultoria e Auditoria em todo o Brasil'],
     assets:
-      'Central única 24/7, consultores em segurança privada, operações rodoviárias e serviços, além de equipe de investigação interna',
+      'Central única 24/7, consultoria em segurança pessoal e empresarial, segurança privada, operações rodoviárias e serviços, além de investigação interna',
     highlights:
       'Um único ponto de comando para escoltas interestaduais descaracterizadas, auditorias internas sigilosas e projetos corporativos de consultoria.',
     x: 235,
@@ -538,16 +538,16 @@ export const SECTOR_PROOFS: SectorProof[] = [
   {
     sector: 'Executivos, Famosos e Turismo no RJ',
     metric: 'BLINDADOS III-A',
-    metricContext: 'Segurança pessoal, traslado VIP e cobertura em todo o Estado do RJ',
+    metricContext: 'Consultoria em segurança pessoal e empresarial, traslado VIP e cobertura em todo o RJ',
     description:
-      'Transporte blindado descaracterizado e proteção aproximada para executivos, artistas e turistas da Capital à Região dos Lagos, Serra e Costa Verde.',
+      'Consultoria preventiva e transporte blindado descaracterizado para executivos, artistas e turistas da Capital à Região dos Lagos, Serra e Costa Verde.',
   },
   {
     sector: 'Empresas, Auditoria e Consultoria',
     metric: '360° SIGILO',
     metricContext: 'Consultoria especializada e investigação interna documentada',
     description:
-      'Consultoria em segurança privada, operações rodoviárias e serviços, além de auditoria e investigação interna com dossiê técnico auditável.',
+      'Consultoria em segurança pessoal e empresarial, segurança privada, operações rodoviárias e serviços, além de auditoria e investigação interna com dossiê técnico auditável.',
   },
 ];
 
@@ -595,13 +595,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'executivos-turistas-blindados',
     question: 'Como funciona o transporte blindado para executivos, famosos e turistas no Estado do Rio de Janeiro?',
     answer:
-      'Disponibilizamos veículos blindados Nível III-A pretos e descaracterizados, conduzidos por motoristas treinados em direção defensiva e segurança pessoal. Atendemos agendas corporativas, eventos de artistas e celebridades, receptivo nos aeroportos GIG/SDU e viagens turísticas em todo o Estado do Rio de Janeiro (Capital, Búzios/Região dos Lagos, Angra/Paraty e Região Serrana).',
+      'Disponibilizamos veículos blindados Nível III-A pretos e descaracterizados, conduzidos por motoristas treinados em direção defensiva e integrados à nossa consultoria em segurança pessoal e empresarial. Atendemos agendas corporativas, eventos de artistas e celebridades, receptivo nos aeroportos GIG/SDU e viagens turísticas em todo o Estado do Rio de Janeiro (Capital, Búzios/Região dos Lagos, Angra/Paraty e Região Serrana).',
   },
   {
     id: 'consultorias-auditoria',
     question: 'Quais frentes de consultoria, auditoria e investigação interna vocês realizam?',
     answer:
-      'Atuamos em três pilares consultivos — Consultoria em Segurança Privada, Consultoria em Operações Rodoviárias e Consultoria em Serviços — além de conduzir Auditoria e Investigação Interna sigilosa para apurar desvios, fraudes operacionais e vulnerabilidades, entregando diagnóstico técnico, matriz de riscos e dossiê probatório.',
+      'Atuamos como Consultoria em Segurança Pessoal e Empresarial, além dos pilares de Consultoria em Segurança Privada, Consultoria em Operações Rodoviárias e Consultoria em Serviços, e conduzimos Auditoria e Investigação Interna sigilosa para apurar desvios, fraudes operacionais e vulnerabilidades, entregando diagnóstico técnico, matriz de riscos e dossiê probatório.',
   },
   {
     id: 'drones-jammer-rf',

@@ -117,9 +117,9 @@ export function DiagnosticSection({ onApplyRecommendationToQuote }: DiagnosticSe
               Qual serviço atende à sua operação?
             </h2>
             <p className="mt-3.5 text-[14px] leading-relaxed text-[#5e574c] sm:mt-4 sm:text-base">
-              Responda a quatro perguntas sobre sua necessidade — segurança pessoal e empresarial,
-              escolta descaracterizada, blindados VIP/turistas no RJ, drones, auditoria interna ou
-              consultoria — e leve a recomendação direto para uma proposta.
+              Responda a quatro perguntas sobre sua necessidade — consultoria em segurança pessoal e
+              empresarial, escolta descaracterizada, blindados VIP/turistas no RJ, drones ou
+              auditoria interna — e leve a recomendação direto para uma proposta.
             </p>
 
             <div className="mt-6 space-y-1.5 border-t border-[#dfd7ca] pt-5 text-xs font-semibold text-[#5e574c] sm:mt-8 sm:space-y-2 sm:pt-6">

@@ -27,7 +27,10 @@ export function ServicesSection({
   }, [activeHash]);
 
   const visibleServices = SERVICES.filter(
-    (service) => activeCategory === 'todos' || service.category === activeCategory
+    (service) =>
+      activeCategory === 'todos' ||
+      service.category === activeCategory ||
+      (activeCategory === 'consultoria' && service.id === 'seguranca-pessoal-empresarial')
   );
   const isTwoByTwoCategory =
     activeCategory !== 'todos' && visibleServices.length === 4;
@@ -37,12 +40,13 @@ export function ServicesSection({
       <div id="consultorias" className="catalog-shell">
         <div className="catalog-heading">
           <div className="catalog-title-group">
-            <p className="catalog-eyebrow">Portfólio operacional e consultivo · 24h</p>
-            <h2 id="servicos-heading">Nossos serviços e consultorias</h2>
+            <p className="catalog-eyebrow">Consultoria em Segurança Pessoal e Empresarial · 24h</p>
+            <h2 id="servicos-heading">Consultorias e soluções especializadas</h2>
             <p className="catalog-subtitle">
-              Escoltas descaracterizadas em Corolla e/ou Azera preto (sem adesivos e sem giroscópios),
-              segurança pessoal e empresarial, blindados para executivos, famosos e turistas em todo o
-              Estado do Rio de Janeiro, buscas com drones, auditoria interna e consultorias especializadas.
+              Somos uma <strong>Consultoria em Segurança Pessoal e Empresarial</strong> com atuação em
+              todo o Estado do Rio de Janeiro e Sudeste — integrando escoltas descaracterizadas em
+              Corolla e/ou Azera preto (sem adesivos e sem giroscópios), transporte blindado para
+              executivos, famosos e turistas, buscas com drones, auditoria interna e consultoria técnica.
             </p>
           </div>
           <div className="catalog-filters" role="group" aria-label="Filtrar soluções por categoria">

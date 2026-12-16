@@ -36,7 +36,7 @@ test('getServicePath and getRouteDocumentTitle return accurate metadata', () => 
   );
   assert.match(
     getRouteDocumentTitle({ page: 'service', serviceId: 'seguranca-pessoal-empresarial' }),
-    /Segurança Pessoal e Empresarial/i
+    /Consultoria em Segurança Pessoal e Empresarial/i
   );
   assert.match(
     getRouteDocumentTitle({ page: 'service', serviceId: 'consultoria-seguranca-privada' }),

@@ -80,7 +80,28 @@ h1.font-display, h2.font-display, h3.font-display { text-transform: none; letter
 .hero-motion { position: absolute; right: var(--gutter); bottom: 1.25rem; z-index: 2; display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border-radius: 50%; border: 1px solid rgb(183 170 148 / .75); background: rgb(22 20 17 / .84); color: #fffaf1; backdrop-filter: blur(6px); }
 .hero-motion:hover { background: #302b22; }
 @media (min-width: 48rem) { .hero-motion { right: 5.15rem; bottom: 1.35rem; } }
-.hero-region { display:inline-flex; align-items:center; gap:.45rem; min-height:2.1rem; color:#f3d394; font-size:.88rem; font-weight:600; text-shadow: 0 1px 10px rgb(0 0 0 / .5); }
+.hero-eyebrow-row { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; }
+.hero-consultoria-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  padding:.38rem .78rem;
+  border-radius:.32rem;
+  border:1.5px solid #f7c467;
+  background:linear-gradient(90deg, rgb(247 196 103 / .25), rgb(247 196 103 / .12));
+  box-shadow:0 0 20px rgb(247 196 103 / .18);
+  color:#ffe6af;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  line-height:1.2;
+  backdrop-filter:blur(6px);
+  transition:background .18s, border-color .18s;
+}
+.hero-consultoria-badge:hover { background:rgb(247 196 103 / .32); border-color:#ffe2a2; }
+.hero-consultoria-badge svg { flex:none; color:#f7c467; }
+.hero-region { display:inline-flex; align-items:center; gap:.42rem; min-height:1.75rem; color:#e5cfa2; font-size:.84rem; font-weight:600; text-shadow: 0 1px 10px rgb(0 0 0 / .5); }
 .hero-region:hover { text-decoration:underline; text-underline-offset:.24rem; }
 .hero-copy h1 { margin:.35rem 0 1rem; font:700 clamp(2.2rem, min(3.75vw, 6.8svh), 3.55rem)/1.02 "Franklin Gothic Demi Cond", "Barlow Condensed", "Arial Narrow", var(--font-display); letter-spacing:-.03em; text-shadow: 0 2px 18px rgb(0 0 0 / .45); text-wrap: balance; }
 .hero-copy h1 span { color:#f3cc88; }
@@ -100,6 +121,12 @@ h1.font-display, h2.font-display, h3.font-display { text-transform: none; letter
   .hero-directory a:nth-child(3n+1) { border-inline-start:0; }
 }
 .hero-directory a:hover { color:var(--sand); }
+.hero-directory a.is-highlighted {
+  background:linear-gradient(90deg, rgb(247 196 103 / .18), rgb(247 196 103 / .07));
+  color:#ffe29f;
+  font-weight:750;
+  border-radius:.3rem;
+}
 .hero-directory svg { flex:none; color:var(--sand); }
 .site-header { position:sticky; top:0; z-index:50; background:#171613; border-bottom:1px solid #3c372e; transition:background-color .2s,border-color .2s; }
 .site-header.on-home { margin-bottom:-65px; }
@@ -120,13 +147,15 @@ h1.font-display, h2.font-display, h3.font-display { text-transform: none; letter
       linear-gradient(90deg, rgb(15 14 12 / .97) 0%, rgb(15 14 12 / .92) 34%, rgb(15 14 12 / .72) 52%, rgb(15 14 12 / .18) 70%, transparent 86%),
       linear-gradient(180deg, rgb(13 12 11 / .82) 0%, transparent 26%, transparent 76%, rgb(13 12 11 / .56) 100%);
   }
-  .hero-inner { min-height:min(100svh, 30rem); padding-block:clamp(5rem, 16svh, 5.45rem) 1.25rem; }
-  .hero-copy { width:min(31rem, 53%); }
-  .hero-region { min-height:1.6rem; font-size:.78rem; }
-  .hero-copy h1 { margin:.2rem 0 .5rem; font-size:clamp(1.65rem, 6.5svh, 2.3rem); line-height:1.0; }
-  .hero-description { max-width:27rem; font-size:clamp(.82rem, 2.7svh, .92rem); line-height:1.42; }
-  .intro-actions { gap:.55rem; margin-top:.85rem; }
-  .intro-actions a { min-height:2.45rem; padding:.45rem .95rem; font-size:.84rem; }
+  .hero-inner { min-height:min(100svh, 30rem); padding-block:clamp(4.9rem, 15.5svh, 5.3rem) 1.1rem; }
+  .hero-copy { width:min(32rem, 54%); }
+  .hero-eyebrow-row { flex-direction:row; flex-wrap:wrap; align-items:center; gap:.35rem .65rem; }
+  .hero-consultoria-badge { padding:.26rem .6rem; font-size:.69rem; letter-spacing:.03em; }
+  .hero-region { min-height:1.45rem; font-size:.75rem; }
+  .hero-copy h1 { margin:.22rem 0 .45rem; font-size:clamp(1.62rem, 6.3svh, 2.25rem); line-height:1.0; }
+  .hero-description { max-width:27rem; font-size:clamp(.8rem, 2.6svh, .9rem); line-height:1.4; }
+  .intro-actions { gap:.55rem; margin-top:.75rem; }
+  .intro-actions a { min-height:2.4rem; padding:.42rem .95rem; font-size:.83rem; }
   .hero-motion { bottom:1rem; width:2.35rem; height:2.35rem; }
 }
 @media (min-width:48rem) and (max-height:37rem) {
@@ -153,10 +182,12 @@ h1.font-display, h2.font-display, h3.font-display { text-transform: none; letter
     background:linear-gradient(180deg,rgb(13 12 11 / .68) 0%,transparent 35%,transparent 72%,#13120f 100%);
   }
   .hero-motion { top:4.55rem; right:.85rem; bottom:auto; width:2.4rem; height:2.4rem; }
-  .hero-inner { position:relative; z-index:2; display:block; min-height:0; margin-top:-1.2rem; padding-block:0 1.45rem; }
+  .hero-inner { position:relative; z-index:2; display:block; min-height:0; margin-top:-1.15rem; padding-block:0 1.45rem; }
   .hero-copy { width:100%; max-width:100%; }
-  .hero-region { min-height:1.8rem; font-size:.81rem; }
-  .hero-copy h1 { margin:.22rem 0 .65rem; font-size:clamp(2rem, 7.8vw, 2.55rem); line-height:1.02; text-wrap:pretty; }
+  .hero-eyebrow-row { gap:.35rem; }
+  .hero-consultoria-badge { padding:.34rem .62rem; font-size:clamp(.66rem, 2.85vw, .76rem); letter-spacing:.025em; }
+  .hero-region { min-height:1.55rem; font-size:.79rem; }
+  .hero-copy h1 { margin:.24rem 0 .62rem; font-size:clamp(2rem, 7.8vw, 2.55rem); line-height:1.02; text-wrap:pretty; }
   .hero-description { max-width:32rem; font-size:.93rem; line-height:1.5; color:#e5ded2; }
   .intro-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:stretch; gap:.5rem; margin-top:1.05rem; }
   .intro-actions a { height:100%; padding-inline:.38rem; min-height:2.85rem; font-size:.82rem; text-align:center; line-height:1.2; }

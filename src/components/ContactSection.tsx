@@ -248,7 +248,7 @@ export function ContactSection({
         <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <h2 className="contact-heading">Fale com a central</h2>
-            <p className="contact-intro">Solicite proposta para segurança pessoal e empresarial, escolta descaracterizada (Corolla e Azera preto), transporte blindado de executivos, famosos e turistas no RJ, buscas com drones, auditoria interna ou consultoria — ou acione o plantão 24h.</p>
+            <p className="contact-intro">Solicite proposta de <strong>consultoria em segurança pessoal e empresarial</strong>, escolta descaracterizada (Corolla e Azera preto), transporte blindado de executivos, famosos e turistas no RJ, buscas com drones, auditoria interna ou consultoria especializada — ou acione o plantão 24h.</p>
             <div className="contact-methods">
               {([
                 { field: 'phone', icon: PhoneCall, label: 'Telefone do plantão', value: BRAND_INFO.phoneDisplay, href: 'tel:+' + BRAND_INFO.phoneE164 },

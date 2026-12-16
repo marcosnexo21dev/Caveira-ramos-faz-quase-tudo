@@ -84,7 +84,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           >
             <img
               src={MEDIA_ASSETS.logo}
-              alt="Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta Descaracterizada e Blindados"
+              alt="Caveira Pronta Resposta — Consultoria em Segurança Pessoal e Empresarial"
               width="460" height="167" className="h-11 w-auto object-contain sm:h-[3.2rem]"
             />
           </a>
@@ -165,6 +165,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-white/[0.08] bg-[#171613]/98 px-5 pt-6 pb-8 backdrop-blur-2xl sm:top-[74px] lg:hidden"
         >
           <div>
+            <div className="mb-3 inline-flex items-center rounded border border-[#edbd69]/50 bg-[#edbd69]/12 px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.06em] text-[#f3cc88] uppercase">
+              Consultoria em Segurança Pessoal e Empresarial
+            </div>
             <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#b5ac9e] uppercase">
               Navegação rápida
             </p>

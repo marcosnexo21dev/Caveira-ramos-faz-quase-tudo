@@ -61,6 +61,6 @@ export function getRouteDocumentTitle(route: AppRoute): string {
     }
     case 'home':
     default:
-      return 'Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta Descaracterizada, Blindados e Consultoria';
+      return 'Caveira Pronta Resposta — Consultoria em Segurança Pessoal e Empresarial, Blindados e Operações RJ';
   }
 }

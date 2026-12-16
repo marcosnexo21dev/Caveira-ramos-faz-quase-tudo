@@ -495,7 +495,7 @@ function createTrailerTextures(maxAnisotropy: number): {
   ctx.fillStyle = '#f5c156';
   ctx.font = '700 32px "JetBrains Mono", Consolas, monospace';
   ctx.fillText(
-    'SEGURANÇA PESSOAL E EMPRESARIAL  ·  ESCOLTA VELADA  ·  RIO DE JANEIRO',
+    'CONSULTORIA EM SEGURANÇA PESSOAL E EMPRESARIAL  ·  RIO DE JANEIRO',
     1024,
     228
   );
@@ -533,7 +533,7 @@ function createTrailerTextures(maxAnisotropy: number): {
   ctx.fillStyle = '#e5e9f0';
   ctx.font = '700 36px "Bahnschrift", "Segoe UI", sans-serif';
   ctx.fillText(
-    'BLINDADOS EXECUTIVOS  ·  CONSULTORIA  ·  AUDITORIA  ·  CENTRAL 24H (21) 99610-1925',
+    'BLINDADOS EXECUTIVOS  ·  ESCOLTA VELADA  ·  AUDITORIA  ·  CENTRAL 24H (21) 99610-1925',
     1024,
     494
   );

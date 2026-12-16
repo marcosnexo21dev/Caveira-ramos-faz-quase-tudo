@@ -34,14 +34,19 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 <img
                   src={MEDIA_ASSETS.logo}
-                  alt="Caveira Pronta Resposta — Segurança Pessoal e Empresarial, Escolta e Blindados"
+                  alt="Caveira Pronta Resposta — Consultoria em Segurança Pessoal e Empresarial"
                   className="h-14 w-auto object-contain sm:h-16"
                 />
               </a>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b5ac9e]">
-                Segurança pessoal e empresarial, escolta velada com Corolla e Azera pretos
-                descaracterizados (sem adesivos ou giroscópios), transporte blindado de executivos,
-                famosos e turistas em todo o RJ, buscas com drones, auditoria interna e consultoria.
+              <div className="mt-3">
+                <span className="inline-block rounded border border-[#edbd69]/50 bg-[#edbd69]/12 px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.05em] text-[#f3cc88] uppercase">
+                  Consultoria em Segurança Pessoal e Empresarial
+                </span>
+              </div>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#b5ac9e]">
+                Consultoria em segurança pessoal e empresarial, escolta velada com Corolla e Azera
+                pretos descaracterizados (sem adesivos ou giroscópios), transporte blindado de
+                executivos, famosos e turistas em todo o RJ, buscas com drones e auditoria interna.
               </p>
               <p className="mt-4 text-xs text-[#6b6357]">{BRAND_INFO.coverageSummary}</p>
             </div>

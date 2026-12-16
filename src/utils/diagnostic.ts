@@ -41,7 +41,7 @@ export interface DiagnosticRecommendation {
 export const OPERATION_LABELS: Record<OperationType, string> = {
   'carga-alto-valor': 'Escolta de cargas e operações rodoviárias',
   'executivo-turista-vip': 'Executivos, famosos ou turistas em blindados',
-  'consultoria-auditoria': 'Segurança empresarial, consultoria ou auditoria',
+  'consultoria-auditoria': 'Consultoria em segurança pessoal e empresarial ou auditoria',
   'frota-leve': 'Frota de veículos leves e utilitários',
   'locadora-associacao': 'Locadora ou proteção veicular',
   'patrimonial-galpao': 'Galpão logístico, indústria ou condomínio',
@@ -49,7 +49,7 @@ export const OPERATION_LABELS: Record<OperationType, string> = {
 
 export const RISK_LABELS: Record<RiskScenario, string> = {
   'roubo-rota': 'Escolta velada (Corolla/Azera preto) e prevenção de roubo em rota',
-  'protecao-vip-blindado': 'Segurança pessoal, transporte blindado VIP ou turistas em todo o RJ',
+  'protecao-vip-blindado': 'Consultoria em segurança pessoal, transporte blindado VIP ou turistas no RJ',
   'auditoria-drones': 'Auditoria/investigação interna, consultoria ou varredura com drones',
   'jammer-sinal': 'Bloqueio de sinal (jammer), perda de rastreamento e busca aérea/RF',
   apropriacao: 'Apropriação indébita e recuperação discreta de ativos',
@@ -103,7 +103,7 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
       recommendedServiceLabel = 'Transporte de Turistas em Todo o Estado do Rio de Janeiro';
     } else if (ops.includes('consultoria-auditoria')) {
       recommendedServiceId = 'seguranca-pessoal-empresarial';
-      recommendedServiceLabel = 'Segurança Pessoal e Empresarial';
+      recommendedServiceLabel = 'Consultoria em Segurança Pessoal e Empresarial';
     } else {
       recommendedServiceId = 'transporte-executivos-blindados';
       recommendedServiceLabel = 'Transporte de Executivos e Famosos em Veículos Blindados';
@@ -164,7 +164,7 @@ export function evaluateDiagnostic(answers: DiagnosticAnswers): DiagnosticRecomm
     : 'PR-RECUPERAÇÃO';
 
   const planTitle = isVipOrTourist
-    ? 'Protocolo Executivo Blindado e Segurança Pessoal Discreta'
+    ? 'Protocolo de Consultoria em Segurança Pessoal e Transporte Executivo Blindado'
     : isAuditOrConsulting
     ? 'Protocolo de Consultoria, Auditoria Interna e Varredura com Drones'
     : isHighRiskCargo

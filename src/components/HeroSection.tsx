@@ -27,9 +27,16 @@ const shortcuts: Array<{
   icon: typeof CarFront;
   path: string;
   hash?: string;
+  highlight?: boolean;
 }> = [
+  {
+    id: 'seguranca-pessoal-empresarial',
+    label: 'Consultoria em Segurança Pessoal e Empresarial',
+    icon: ShieldCheck,
+    path: '/servicos/seguranca-pessoal-empresarial',
+    highlight: true,
+  },
   { id: 'escolta-preventiva', label: 'Escolta Corolla / Azera', icon: CarFront, path: '/servicos/escolta-preventiva' },
-  { id: 'seguranca-pessoal-empresarial', label: 'Segurança Pessoal e Empresarial', icon: ShieldCheck, path: '/servicos/seguranca-pessoal-empresarial' },
   { id: 'transporte-executivos-blindados', label: 'Executivos e Famosos (Blindados)', icon: Briefcase, path: '/servicos/transporte-executivos-blindados' },
   { id: 'transporte-turistas-rj', label: 'Turistas em Todo o RJ', icon: Compass, path: '/servicos/transporte-turistas-rj' },
   { id: 'buscas-varreduras-drones', label: 'Buscas com Drones', icon: Radar, path: '/servicos/buscas-varreduras-drones' },
@@ -152,26 +159,36 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
         <div className="hero-shade" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
-            <a className="hero-region" href="/#cobertura" onClick={(e) => handleLink(e, '/', '#cobertura')}>
-              <MapPin size={15} aria-hidden="true" /> Todo o Estado do Rio de Janeiro e Sudeste · 24h
-            </a>
+            <div className="hero-eyebrow-row">
+              <a
+                href="/servicos/seguranca-pessoal-empresarial"
+                onClick={(e) => handleLink(e, '/servicos/seguranca-pessoal-empresarial')}
+                className="hero-consultoria-badge"
+              >
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>Consultoria em Segurança Pessoal e Empresarial</span>
+              </a>
+              <a className="hero-region" href="/#cobertura" onClick={(e) => handleLink(e, '/', '#cobertura')}>
+                <MapPin size={14} aria-hidden="true" /> Todo o Estado do RJ e Sudeste · 24h
+              </a>
+            </div>
             <h1 id="hero-heading">
-              Segurança pessoal e empresarial.<br />
-              <span>Escolta discreta e blindados.</span>
+              <span>Consultoria em Segurança</span><br />
+              Pessoal e Empresarial.
             </h1>
             <p className="hero-description">
-              Escoltas veladas em Corolla e Azera pretos descaracterizados (sem adesivos ou giroscópios),
-              transporte blindado de executivos, famosos e turistas no RJ, buscas com drones, auditoria
-              interna e consultoria especializada.
+              Consultoria especializada em segurança pessoal e empresarial, escoltas veladas em Corolla e
+              Azera pretos descaracterizados (sem adesivos ou giroscópios), transporte blindado de
+              executivos, famosos e turistas em todo o RJ, buscas com drones e auditoria interna.
             </p>
             <div className="intro-actions">
               <a href="/#proposta" className="intro-primary" onClick={(e) => handleLink(e, '/', '#proposta')}>
-                Solicitar proposta
+                Solicitar consultoria
               </a>
               <a
                 className="intro-secondary"
                 href={buildWhatsAppUrl(
-                  'Olá, vim pelo site da Caveira e gostaria de conversar sobre segurança, escolta descaracterizada, transporte blindado ou consultoria.'
+                  'Olá, vim pelo site da Caveira e gostaria de atendimento de Consultoria em Segurança Pessoal e Empresarial, escolta descaracterizada ou transporte blindado.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -195,9 +212,14 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       </div>
       <nav className="hero-directory" aria-label="Atalhos para serviços">
         <div>
-          {shortcuts.map(({ id, label, icon: Icon, path, hash }) => (
-            <a key={id} href={hash ? `${path}${hash}` : path} onClick={(e) => handleLink(e, path, hash)}>
-              <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+          {shortcuts.map(({ id, label, icon: Icon, path, hash, highlight }) => (
+            <a
+              key={id}
+              href={hash ? `${path}${hash}` : path}
+              className={highlight ? 'is-highlighted' : undefined}
+              onClick={(e) => handleLink(e, path, hash)}
+            >
+              <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
               <span>{label}</span>
             </a>
           ))}

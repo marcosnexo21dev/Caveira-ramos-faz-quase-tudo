@@ -35,10 +35,10 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
         </h1>
 
         <p className="mt-4 text-base leading-relaxed text-[#b5ac9e]">
-          Na <strong className="text-white">{BRAND_INFO.name}</strong>, entendemos que agendas de
-          executivos, famosos e turistas, escopos de consultoria, apurações de auditoria e
-          investigação interna, rotas e perfis de carga são informações altamente sensíveis. Esta
-          página detalha como protegemos cada dado informado neste site.
+          Na <strong className="text-white">{BRAND_INFO.name} — Consultoria em Segurança Pessoal e Empresarial</strong>,
+          entendemos que agendas de executivos, famosos e turistas, escopos de consultoria, apurações
+          de auditoria e investigação interna, rotas e perfis de carga são informações altamente
+          sensíveis. Esta página detalha como protegemos cada dado informado neste site.
         </p>
 
         <div className="mt-10 space-y-8 border-t border-white/[0.09] pt-8 text-sm leading-relaxed text-[#dfd7ca] sm:text-base">

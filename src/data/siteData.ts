@@ -5,8 +5,8 @@ export const BRAND_INFO = {
     'Consultoria em Segurança Pessoal e Empresarial · Blindados · Escolta Descaracterizada · Drones e Auditoria',
   phoneDisplay: '(21) 99610-1925',
   phoneE164: '5521996101925',
-  email: 'contato@caveira.prontaresposta.com',
-  domainDisplay: 'caveira.prontaresposta.com',
+  email: 'contato@caveiraprontaresposta.com.br',
+  domainDisplay: 'caveiraprontaresposta.com.br',
   headquarters: 'Rio de Janeiro · RJ',
   coverageSummary:
     'Atuação imediata em todo o Estado do Rio de Janeiro, Eixo Sudeste e coordenação nacional 24h',
